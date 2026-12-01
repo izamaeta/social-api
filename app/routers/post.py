@@ -15,7 +15,7 @@ router = APIRouter(
 )
 
 @router.get("/", response_model=List[schemas.PostOut])
-async def get_posts(db: Session = Depends(get_db), current_user: int = Depends(oauth2.get_current_user),
+def get_posts(db: Session = Depends(get_db), current_user: int = Depends(oauth2.get_current_user),
                      limit: int = 10, skip: int = 0, search: Optional[str] = ""):
     cache_key = f"posts_cache:{limit}:{skip}:{search}"
     cached_result = get_cached_posts(cache_key)
